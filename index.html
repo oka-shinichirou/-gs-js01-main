@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おみくじ</title>
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans+JP" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main>
+
+    <section class="title_section">
+      <h1>おみくじ</h1>
+    </section>
+
+    <section class="result_section" id="result">
+      <p>結果は？？</p>
+    </section>
+
+    <section class="button_section">
+      <button id="button">おみくじをひく</button>
+    </section>
+
+  </main>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <script>$("#button").on("click", function () {
+
+   const min = 0;
+   const max = 2;
+   const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+   console.log(randomNumber);
+
+   if (randomNumber === 0) {
+     $("#result").text("グー")
+   } else if (randomNumber === 1) {
+    $("#result").text("チョキ")
+   } else if (randomNumber === 2) {
+    $("#result").text("パー")
+   } 
+
+  });
+  </script>
+
+
+</body>
+
+</html>

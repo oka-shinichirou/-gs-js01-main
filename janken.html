@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>じゃんけん</title>
+  <link href="https://fonts.googleapis.com/css?family=Noto+Sans+JP" rel="stylesheet" />
+  <link rel="stylesheet" href="css/janken.css">
+</head>
+
+<body>
+  <main>
+    
+    <section class="title selection">
+      <img src="./images/じゃんけんバナー.png" alt="じゃんけんバナー" width="300px">
+    </section>
+
+    <section class="result_selection" id="result">
+      <p class="hand">コンピュータの手は？？</p>
+    </section>
+
+    <section class="win_selection" id="win">
+      <p>勝敗は？？</p>
+    </section>
+
+    <section class="button_section">
+      <button id="button_one" >グー</button>
+      <button id="button_two" >チョキ</button>
+      <button id="button_three" >パー</button>
+    </section>
+
+  </main>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+　　　///グーのボタン
+  <script>$("#button_one").on("click", function () {
+
+   const min = 0;
+   const max = 2;
+   const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+   console.log(randomNumber);
+
+   if (randomNumber === 0) {
+     $("#result").text("グー")
+   } else if (randomNumber === 1) {
+    $("#result").text("チョキ")
+   } else if (randomNumber === 2) {
+    $("#result").text("パー")
+   }
+  });
+
+</script>
+
+　　　///チョキのボタン
+  <script>$("#button_two").on("click", function () {
+
+   const min = 0;
+   const max = 2;
+   const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+   console.log(randomNumber);
+
+   if (randomNumber === 0) {
+     $("#result").text("グー")
+   } else if (randomNumber === 1) {
+    $("#result").text("チョキ")
+   } else if (randomNumber === 2) {
+    $("#result").text("パー")
+   }
+  });
+
+</script>
+
+   ///パーのボタン
+  <script>$("#button_three").on("click", function () {
+
+   const min = 0;
+   const max = 2;
+   const randomNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+   console.log(randomNumber);
+
+   if (randomNumber === 0) {
+     $("#result").text("グー")
+   } else if (randomNumber === 1) {
+    $("#result").text("チョキ")
+   } else if (randomNumber === 2) {
+    $("#result").text("パー")
+   }
+  });
+
+</script>
+
+   ///勝敗を決める
+<script>
+    // 勝敗判定
+    let win = "";
+
+    if ( button_one === "グー" && result === "グー") {
+      win = "あいこ";
+    } else if (button_one === "グー" && result === "チョキ") {
+      win = "勝ち！";
+    } else if (button_one=== "グー" && result=== "パー") {
+      win = "負け…";
+
+    } else if (button_two=== "チョキ" && result=== "グーグー") {
+      win = "負け…";
+    } else if (player_hand === "c" && cpu_hand === "c") {
+      result = "あいこ";
+    } else if (player_hand === "c" && cpu_hand === "p") {
+      result = "勝ち！";
+
+    } else if (player_hand === "p" && cpu_hand === "g") {
+      result = "勝ち！";
+    } else if (player_hand === "p" && cpu_hand === "c") {
+      result = "負け…";
+    } else if (player_hand === "p" && cpu_hand === "p") {
+      result = "あいこ";
+    }
+
+    // 画面表示
+    document.getElementById("player").textContent = player_hand;
+    document.getElementById("cpu").textContent = cpu_hand;
+    document.getElementById("result").textContent = result;
+
+  });
+});
+
+</script>
+
+
+
+
+
+
+
+</body>
+
+</html>
